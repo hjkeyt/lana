@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>лапаДом — Презентация проекта</title>
+<meta name="claude:search" content="Презентация IT-проекта «лапаДом» — веб-сайт для поиска и приобретения питомцев. Семь слайдов в строгом стиле Apple: проблема, функции, стек, архитектура, результаты, перспективы. Навигация стрелками, свайпом и точками; клавиша D открывает сценарий демонстрации.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#000;--fg:#f5f5f7;--mute:#86868b;--card:#1d1d1f;--line:#2d2d30;--acc:#ff9f0a;--ease:cubic-bezier(.16,1,.3,1);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--fg:#f5f5f7}}
+:root[data-theme="dark"]{--bg:#000;--fg:#f5f5f7}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--bg);color:var(--fg);overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.glow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(60% 50% at var(--gx,50%) var(--gy,0%),rgba(255,159,10,.16),transparent 70%);transition:--gx 1s}
+.deck{position:fixed;inset:0}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:6vh 8vw;opacity:0;visibility:hidden;transform:scale(.97);transition:opacity .8s var(--ease),transform .9s var(--ease),visibility 0s .8s}
+.slide.on{opacity:1;visibility:visible;transform:none;transition:opacity .8s var(--ease),transform .9s var(--ease)}
+.slide.out{transform:scale(1.03)}
+.r{opacity:0;transform:translateY(28px);filter:blur(6px);transition:all .9s var(--ease)}
+.on .r{opacity:1;transform:none;filter:none;transition-delay:calc(var(--i,0)*110ms + 250ms)}
+.eyebrow{font-size:clamp(12px,1.3vw,16px);letter-spacing:.16em;text-transform:uppercase;color:var(--acc);font-weight:600;margin-bottom:2vh}
+h1{font-size:clamp(56px,13vw,180px);font-weight:700;letter-spacing:-.045em;line-height:1}
+h2{font-size:clamp(32px,5.4vw,76px);font-weight:700;letter-spacing:-.035em;line-height:1.05;margin-bottom:4vh;max-width:18ch}
+.grad{background:linear-gradient(90deg,#ffb340,#ff7a00);-webkit-background-clip:text;background-clip:text;color:transparent}
+p.lead{font-size:clamp(18px,2.2vw,30px);color:var(--mute);font-weight:500;max-width:30ch;line-height:1.35;letter-spacing:-.01em}
+.title{text-align:center;align-items:center}
+.title .meta{margin-top:5vh;font-size:clamp(16px,1.9vw,26px);color:var(--mute)}
+.title .meta b{color:var(--fg);font-weight:600}
+.pill{display:inline-block;margin-top:3vh;padding:8px 18px;border:1px solid var(--line);border-radius:99px;color:var(--mute);font-size:clamp(12px,1.2vw,15px)}
+.grid{display:grid;gap:clamp(10px,1.6vw,22px)}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,2.2vw,32px);transition:transform .5s var(--ease),border-color .5s}
+.card:hover{transform:translateY(-6px);border-color:#4a4a4f}
+.card small{display:block;color:var(--acc);font-weight:600;font-size:clamp(11px,1.1vw,14px);letter-spacing:.1em;text-transform:uppercase;margin-bottom:1.2vh}
+.card h3{font-size:clamp(18px,2.1vw,30px);font-weight:600;letter-spacing:-.02em;margin-bottom:.8vh}
+.card p{color:var(--mute);font-size:clamp(13px,1.35vw,18px);line-height:1.4}
+.big{font-size:clamp(40px,6vw,88px);font-weight:700;letter-spacing:-.04em;line-height:1}
+.stack .card h3{font-size:clamp(17px,1.8vw,26px)}
+.flow{display:flex;align-items:stretch;gap:clamp(6px,1vw,14px)}
+.node{flex:1;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(12px,1.6vw,24px);text-align:center;position:relative}
+.node b{display:block;font-size:clamp(14px,1.7vw,24px);font-weight:600;margin-bottom:.6vh}
+.node span{color:var(--mute);font-size:clamp(11px,1.1vw,15px);line-height:1.3;display:block}
+.node.hi{border-color:var(--acc);box-shadow:0 0 40px rgba(255,159,10,.15)}
+.arr{align-self:center;color:var(--acc);font-size:clamp(16px,2vw,28px)}
+.note{margin-top:3vh;color:var(--mute);font-size:clamp(12px,1.3vw,17px)}
+.on .flow .node{animation:pop .8s var(--ease) both}
+.on .flow .node:nth-child(3){animation-delay:.5s}.on .flow .node:nth-child(5){animation-delay:.65s}.on .flow .node:nth-child(7){animation-delay:.8s}.on .flow .node:nth-child(9){animation-delay:.95s}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.94)}to{opacity:1;transform:none}}
+ul.chk{list-style:none;padding:0}
+ul.chk li{padding:1.1vh 0;border-bottom:1px solid var(--line);font-size:clamp(14px,1.6vw,22px);display:flex;gap:12px}
+ul.chk li:before{content:"✓";color:var(--acc);font-weight:700}
+.nav{position:fixed;left:0;right:0;bottom:calc(2.5vh + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;align-items:center;gap:10px;z-index:5}
+.dot{width:7px;height:7px;border-radius:99px;background:#48484a;border:0;padding:0;cursor:pointer;transition:all .5s var(--ease)}
+.dot.on{width:28px;background:var(--fg)}
+.bar{position:fixed;top:0;left:0;height:2px;background:var(--acc);width:0;transition:width .8s var(--ease);z-index:6}
+.cnt{position:fixed;right:3vw;bottom:calc(2.5vh + env(safe-area-inset-bottom,0px));color:var(--mute);font-size:13px;z-index:5;font-variant-numeric:tabular-nums}
+.brand{position:fixed;left:3vw;top:calc(3vh + env(safe-area-inset-top,0px));font-weight:700;letter-spacing:-.02em;font-size:15px;z-index:5;color:var(--mute)}
+.brand i{font-style:normal;color:var(--acc)}
+.hint{position:fixed;left:3vw;bottom:calc(2.5vh + env(safe-area-inset-bottom,0px));color:#5a5a5f;font-size:12px;z-index:5}
+.demo{position:fixed;top:0;right:0;bottom:0;width:min(420px,92vw);background:rgba(29,29,31,.92);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-left:1px solid var(--line);padding:calc(5vh + env(safe-area-inset-top,0px)) 28px 28px;transform:translateX(105%);transition:transform .7s var(--ease);z-index:10;overflow-y:auto}
+.demo.open{transform:none}
+.demo h4{font-size:22px;letter-spacing:-.02em;margin-bottom:4px}
+.demo .sub{color:var(--mute);font-size:13px;margin-bottom:18px}
+.demo ol{padding-left:20px;color:var(--fg);font-size:14.5px;line-height:1.5}
+.demo li{margin-bottom:10px;color:#d1d1d6}
+.demo code{background:#000;border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--acc);font-size:13px}
+@media (max-width:760px){.g3,.g4{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}.flow{flex-direction:column}.arr{transform:rotate(90deg)}.slide{padding:9vh 6vw 10vh;overflow-y:auto;justify-content:flex-start}.hint{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation-duration:.01s!important}}
+</style>
+</head>
+<body>
+<div class="glow" id="glow"></div>
+<div class="bar" id="bar"></div>
+<div class="brand">лапа<i>Дом</i></div>
+
+<main class="deck" id="deck">
+
+<section class="slide title on">
+  <div class="eyebrow r" style="--i:0">Экзаменационный IT-проект</div>
+  <h1 class="r" style="--i:1">лапа<span class="grad">Дом</span></h1>
+  <p class="lead r" style="--i:2;max-width:none;margin-top:2.5vh">Найди своего питомца</p>
+  <div class="meta r" style="--i:3">Проект разработала <b>Олеся</b></div>
+  <div class="pill r" style="--i:4">Веб-платформа · каталог, заявки, модерация</div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow r" style="--i:0">01 — Проблема и решение</div>
+  <h2 class="r" style="--i:1">Поиск питомца не должен быть <span class="grad">хаосом.</span></h2>
+  <div class="grid g2">
+    <div class="card r" style="--i:2"><small>Проблема</small><h3>Разрозненные объявления</h3><p>Питомцев ищут по соцсетям и доскам объявлений: нет единой витрины, фильтров, понятных карточек и проверки заявок.</p></div>
+    <div class="card r" style="--i:3"><small>Решение</small><h3>Единая платформа лапаДом</h3><p>Каталог с фильтрами, подробная карточка, онлайн-заявка на питомца и панель модерации для обработки обращений.</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow r" style="--i:0">02 — Цель и функции</div>
+  <h2 class="r" style="--i:1">Быстро найти. Просто оформить. <span class="grad">Под контролем.</span></h2>
+  <p class="lead r" style="--i:2;max-width:60ch;margin-bottom:3.5vh">Цель — создать удобный сайт, где пользователь подбирает питомца за минуты, а модератор управляет заявками.</p>
+  <div class="grid g4">
+    <div class="card r" style="--i:3"><small>Каталог</small><h3>Питомцы</h3><p>Карточки с фото, породой, возрастом, ценой.</p></div>
+    <div class="card r" style="--i:4"><small>Фильтры</small><h3>Подбор</h3><p>Вид, пол, порода — результат мгновенно.</p></div>
+    <div class="card r" style="--i:5"><small>Заявка</small><h3>Форма</h3><p>Оформление заявки прямо из карточки питомца.</p></div>
+    <div class="card r" style="--i:6"><small>Модерация</small><h3>Панель</h3><p>Вход, статусы, одобрение и отклонение.</p></div>
+  </div>
+</section>
+
+<section class="slide stack">
+  <div class="eyebrow r" style="--i:0">03 — Технологии</div>
+  <h2 class="r" style="--i:1">Стек: лёгкий, быстрый, <span class="grad">без лишнего.</span></h2>
+  <div class="grid g3">
+    <div class="card r" style="--i:2"><small>Frontend</small><h3>HTML5 · CSS3 · JavaScript</h3><p>Чистый JS (ES6) без фреймворков, обмен с сервером через fetch, Tailwind CSS, адаптивный дизайн.</p></div>
+    <div class="card r" style="--i:3"><small>Backend</small><h3>Python · Flask</h3><p>REST API из 8 маршрутов: каталог, заявки, вход модератора по токену, хэш пароля, проверка данных.</p></div>
+    <div class="card r" style="--i:4"><small>База данных</small><h3>SQLite</h3><p>Таблицы pets, applications, admins, sessions. Создаётся автоматически при первом запуске.</p></div>
+    <div class="card r" style="--i:5"><small>UI и ресурсы</small><h3>Font Awesome · Nunito</h3><p>Иконки и шрифт; фото питомцев с Unsplash.</p></div>
+    <div class="card r" style="--i:6"><small>Анимации</small><h3>CSS Animations</h3><p>Плавное появление карточек, анимированный фон, модальные окна, уведомления.</p></div>
+    <div class="card r" style="--i:7"><small>Инструменты</small><h3>unittest · VS Code · Git</h3><p>10 автотестов API, разработка, контроль версий, отладка в браузере.</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow r" style="--i:0">04 — Архитектура</div>
+  <h2 class="r" style="--i:1">Клиент, API и <span class="grad">база данных.</span></h2>
+  <div class="flow r" style="--i:2">
+    <div class="node"><b>Браузер</b><span>Каталог, фильтры, форма заявки, панель модератора</span></div><div class="arr">⇄</div>
+    <div class="node"><b>REST API</b><span>JSON поверх HTTP · fetch</span></div><div class="arr">→</div>
+    <div class="node hi"><b>Flask</b><span>Маршруты, валидация, токены, хэш пароля</span></div><div class="arr">→</div>
+    <div class="node"><b>SQLite</b><span>pets · applications · admins · sessions</span></div>
+  </div>
+  <p class="note r" style="--i:3">Посетитель видит каталог и оставляет заявку; модератор входит по токену и решает судьбу заявок. Все данные хранятся на сервере.</p>
+</section>
+
+<section class="slide">
+  <div class="eyebrow r" style="--i:0">05 — Результаты</div>
+  <h2 class="r" style="--i:1">Рабочий продукт, <span class="grad">готовый к показу.</span></h2>
+  <div class="grid g2" style="align-items:center">
+    <div class="grid g3 r" style="--i:2">
+      <div><div class="big grad" data-n="9">0</div><p class="lead" style="font-size:clamp(12px,1.3vw,17px)">питомцев в каталоге</p></div>
+      <div><div class="big grad" data-n="3">0</div><p class="lead" style="font-size:clamp(12px,1.3vw,17px)">фильтра подбора</p></div>
+      <div><div class="big grad" data-n="8">0</div><p class="lead" style="font-size:clamp(12px,1.3vw,17px)">маршрутов API</p></div>
+    </div>
+    <ul class="chk r" style="--i:3">
+      <li>Каталог с карточками и анимацией</li><li>Фильтры по виду, полу и породе</li><li>Форма заявки с проверкой на сервере</li><li>Flask API и база данных SQLite</li><li>Вход по токену, пароль в хэше</li><li>Статусы заявок, 10 автотестов</li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow r" style="--i:0">06 — Перспективы</div>
+  <h2 class="r" style="--i:1">Дальше — <span class="grad">настоящий сервис.</span></h2>
+  <div class="grid g3">
+    <div class="card r" style="--i:2"><small>База данных</small><h3>PostgreSQL</h3><p>Переход с SQLite на PostgreSQL, миграции схемы.</p></div>
+    <div class="card r" style="--i:3"><small>Пользователи</small><h3>Регистрация и роли</h3><p>Личный кабинет, роли, обновляемые токены.</p></div>
+    <div class="card r" style="--i:4"><small>Уведомления</small><h3>Связь с заявителем</h3><p>E-mail и Telegram-оповещения о статусе заявки.</p></div>
+    <div class="card r" style="--i:5"><small>Контент</small><h3>Добавление питомцев</h3><p>Кабинет приюта и загрузка фото через админку.</p></div>
+    <div class="card r" style="--i:6"><small>Сервисы</small><h3>Избранное и поиск</h3><p>Сравнение, расширенный поиск, карта приютов.</p></div>
+    <div class="card r" style="--i:7"><small>Развёртывание</small><h3>Docker и хостинг</h3><p>Контейнер, HTTPS, затем PWA или мобильное приложение.</p></div>
+  </div>
+  <p class="note r" style="--i:8;text-align:center;margin-top:4vh;font-size:clamp(18px,2.4vw,32px);color:var(--fg);font-weight:600">Спасибо за внимание!</p>
+</section>
+
+</main>
+
+<div class="hint">← → листать · D — сценарий демо · F — во весь экран</div>
+<div class="nav" id="nav"></div>
+<div class="cnt" id="cnt"></div>
+
+<aside class="demo" id="demo">
+  <h4>Сценарий демонстрации</h4>
+  <p class="sub">≈ 3 минуты · сначала запустите сервер: python app.py → 127.0.0.1:5000</p>
+  <ol>
+    <li><b>Главная.</b> Покажите заголовок и анимированный фон. Фраза: «Это единая витрина питомцев».</li>
+    <li><b>Фильтры.</b> Выберите «Собаки» → «Мальчик» → порода. Покажите, как меняется счётчик. Нажмите «Сбросить».</li>
+    <li><b>Карточка.</b> Откройте питомца, назовите породу, возраст, цену.</li>
+    <li><b>Заявка.</b> Нажмите кнопку взять питомца, заполните форму, отправьте — появится уведомление.</li>
+    <li><b>Модерация.</b> Кнопка «Модерация», логин <code>moderator</code>, пароль <code>lapadom2024</code>. Покажите новую заявку и бейдж.</li>
+    <li><b>Решение.</b> Одобрите одну заявку, отклоните другую, покажите вкладки-статусы.</li>
+    <li><b>Бэкенд.</b> Откройте <code>/api/pets</code> в браузере и покажите JSON, затем вернитесь к презентации: архитектура → перспективы.</li>
+  </ol>
+  <p class="sub" style="margin-top:18px">Запасной план: если нет интернета, фото питомцев могут не загрузиться — продолжайте показ, логика работает локально.</p>
+</aside>
+
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide')),n=slides.length,cur=0;
+  var nav=document.getElementById('nav'),bar=document.getElementById('bar'),cnt=document.getElementById('cnt'),glow=document.getElementById('glow'),demo=document.getElementById('demo');
+  var dots=slides.map(function(_,i){var b=document.createElement('button');b.className='dot';b.setAttribute('aria-label','Слайд '+(i+1));b.onclick=function(){go(i)};nav.appendChild(b);return b});
+  function count(s){[].forEach.call(s.querySelectorAll('[data-n]'),function(el){var t=+el.dataset.n,k=0;el.textContent=0;var iv=setInterval(function(){k++;el.textContent=k;if(k>=t)clearInterval(iv)},Math.max(90,700/t))})}
+  function go(i){
+    if(i<0||i>=n||i===cur&&slides[i].classList.contains('on'))return;
+    slides[cur].classList.remove('on');slides[cur].classList.add('out');
+    var p=cur;setTimeout(function(){slides[p].classList.remove('out')},900);
+    cur=i;slides[cur].classList.add('on');
+    dots.forEach(function(d,k){d.classList.toggle('on',k===cur)});
+    bar.style.width=((cur+1)/n*100)+'%';cnt.textContent=(cur+1)+' / '+n;
+    glow.style.setProperty('--gx',(20+cur*10)+'%');
+    count(slides[cur]);
+  }
+  document.addEventListener('keydown',function(e){
+    var k=e.key;
+    if(k==='ArrowRight'||k==='ArrowDown'||k===' '||k==='PageDown'){e.preventDefault();go(cur+1)}
+    else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'){e.preventDefault();go(cur-1)}
+    else if(k==='Home')go(0);else if(k==='End')go(n-1);
+    else if(k==='d'||k==='D'||k==='в'||k==='В')demo.classList.toggle('open');
+    else if(k==='f'||k==='F'||k==='а'||k==='А'){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(x){}}
+    else if(k==='Escape')demo.classList.remove('open');
+  });
+  var sx=0,sy=0;
+  document.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+  document.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy))go(cur+(dx<0?1:-1))},{passive:true});
+  document.getElementById('deck').addEventListener('click',function(e){if(e.target.closest('.card,.node,ul,aside'))return;go(cur+(e.clientX>innerWidth/2?1:-1))});
+  dots[0].classList.add('on');bar.style.width=(1/n*100)+'%';cnt.textContent='1 / '+n;
+})();
+</script>
+</body>
+</html>

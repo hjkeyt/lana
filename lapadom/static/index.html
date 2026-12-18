@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>лапаДом — Найди своего питомца</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #f97316, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        @keyframes blob {
+            0% { transform: translate(0px, 0px) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+            100% { transform: translate(0px, 0px) scale(1); }
+        }
+
+        .animate-blob {
+            animation: blob 7s infinite;
+        }
+
+        .animation-delay-2000 {
+            animation-delay: 2s;
+        }
+
+        .animation-delay-4000 {
+            animation-delay: 4s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-enter {
+            animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #fdba74; 
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #f97316; 
+        }
+
+        @keyframes toastIn {
+            from { opacity: 0; transform: translate(-50%, 20px); }
+            to { opacity: 1; transform: translate(-50%, 0); }
+        }
+        .toast-in {
+            animation: toastIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="bg-[#FAFAFA] text-gray-800 overflow-x-hidden">
+
+    <!-- Navigation -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass shadow-sm border-b border-gray-100/50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2 group shrink-0">
+                    <div class="bg-gradient-to-br from-orange-500 to-amber-500 p-2.5 rounded-2xl shadow-lg shadow-orange-500/30 group-hover:scale-105 transition-transform">
+                        <i class="fas fa-paw text-white text-xl"></i>
+                    </div>
+                    <span class="text-2xl font-extrabold text-gray-900 tracking-tight">лапа<span class="text-orange-500">Дом</span></span>
+                </a>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex items-center gap-8 font-semibold text-gray-600">
+                    <a href="#" class="hover:text-orange-500 transition-colors">Главная</a>
+                    <a href="#catalog" class="hover:text-orange-500 transition-colors">Питомцы</a>
+                    <a href="#" class="hover:text-orange-500 transition-colors">О нас</a>
+                    <a href="#" class="hover:text-orange-500 transition-colors">Помощь</a>
+                </nav>
+
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button id="openLoginBtn" class="relative flex items-center gap-2 px-3 sm:px-4 py-2.5 rounded-full font-bold border border-gray-200 text-gray-600 hover:border-orange-400 hover:text-orange-500 hover:bg-orange-50 transition-all">
+                        <i class="fas fa-user-shield text-sm"></i>
+                        <span class="hidden sm:inline text-sm">Модерация</span>
+                        <span id="navNewBadge" class="hidden absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-red-500 text-white text-[10px] font-extrabold items-center justify-center shadow-md">0</span>
+                    </button>
+                    <button class="hidden lg:flex items-center gap-2 bg-gray-900 text-white px-5 py-2.5 rounded-full font-bold hover:bg-gray-800 transition-colors shadow-lg hover:shadow-xl">
+                        <i class="fas fa-phone text-sm"></i> +7 (999) 123-45-67
+                    </button>
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" class="md:hidden text-gray-600 focus:outline-none p-2">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-50 px-4 py-4 flex-col gap-3 shadow-lg absolute w-full left-0">
+            <a href="#" class="block py-2 font-semibold text-gray-600 hover:text-orange-500">Главная</a>
+            <a href="#catalog" class="block py-2 font-semibold text-gray-600 hover:text-orange-500">Питомцы</a>
+            <a href="#" class="block py-2 font-semibold text-gray-600 hover:text-orange-500">О нас</a>
+            <a href="#" class="block py-2 font-semibold text-gray-600 hover:text-orange-500">Помощь</a>
+            <button id="openLoginBtnMobile" class="block w-full text-left py-2 font-bold text-orange-500">
+                <i class="fas fa-user-shield mr-2"></i>Вход для модераторов
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 md:pt-40 md:pb-28 px-4 sm:px-6 lg:px-8 overflow-hidden">
+        <!-- Animated Background Blobs -->
+        <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+            <div class="absolute -top-20 -left-20 w-96 h-96 bg-orange-200/60 rounded-full mix-blend-multiply filter blur-3xl animate-blob"></div>
+            <div class="absolute top-20 -right-20 w-96 h-96 bg-amber-200/60 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-2000"></div>
+            <div class="absolute -bottom-20 left-1/3 w-96 h-96 bg-teal-100/60 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-4000"></div>
+        </div>
+
+        <div class="relative z-10 max-w-4xl mx-auto text-center">
+            <span class="inline-block py-1 px-3 rounded-full bg-orange-100 text-orange-600 font-bold text-sm mb-6">
+                <i class="fas fa-heart mr-1"></i> Дарите любовь, находите друзей
+            </span>
+            <h1 class="text-5xl md:text-7xl font-extrabold text-gray-900 mb-6 leading-tight tracking-tight">
+                Найди своего <br class="hidden md:block"> <span class="gradient-text">лучшего друга</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-600 mb-10 max-w-2xl mx-auto font-medium">
+                Добро пожаловать в «лапаДом» — место, где пушистые чудеса находят любящих хозяев. Выберите своего идеального питомца прямо сейчас!
+            </p>
+            
+            <a href="#catalog" class="inline-flex items-center gap-3 bg-gradient-to-r from-orange-500 to-amber-500 text-white px-8 py-4 rounded-full font-extrabold text-lg shadow-xl shadow-orange-500/30 hover:shadow-2xl hover:shadow-orange-500/40 hover:-translate-y-1 transition-all duration-300">
+                Начать поиск <i class="fas fa-arrow-down"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Catalog & Filters Section -->
+    <section id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 scroll-mt-20">
+        <div class="flex flex-col lg:flex-row gap-10">
+            
+            <!-- Sidebar Filters -->
+            <aside class="w-full lg:w-72 flex-shrink-0">
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-gray-100 sticky top-28">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-xl font-extrabold text-gray-900 flex items-center gap-2">
+                            <i class="fas fa-sliders-h text-orange-500"></i> Фильтры
+                        </h3>
+                        <button id="resetBtn" class="text-sm font-bold text-gray-400 hover:text-orange-500 transition-colors">Сбросить</button>
+                    </div>
+
+                    <div class="space-y-6">
+                        <!-- Type Filter -->
+                        <div>
+                            <h4 class="text-sm font-bold text-gray-500 uppercase tracking-wider mb-3">Кто вам нужен?</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="type" value="all" id="typeAll" class="sr-only peer" checked>
+                                    <span class="inline-block px-4 py-2 rounded-xl bg-white border border-gray-200 text-sm font-bold text-gray-600 peer-checked:bg-orange-500 peer-checked:text-white peer-checked:border-orange-500 peer-checked:shadow-md peer-checked:shadow-orange-500/30 transition-all duration-200 hover:border-orange-300">Все</span>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="type" value="dog" class="sr-only peer">
+                                    <span class="inline-block px-4 py-2 rounded-xl bg-white border border-gray-200 text-sm font-bold text-gray-600 peer-checked:bg-orange-500 peer-checked:text-white peer-checked:border-orange-500 peer-checked:shadow-md peer-checked:shadow-orange-500/30 transition-all duration-200 hover:border-orange-300"><i class="fas fa-dog mr-1"></i> Собаки</span>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="type" value="cat" class="sr-only peer">
+                                    <span class="inline-block px-4 py-2 rounded-xl bg-white border border-gray-200 text-sm font-bold text-gray-600 peer-checked:bg-orange-500 peer-checked:text-white peer-checked:border-orange-500 peer-checked:shadow-md peer-checked:shadow-orange-500/30 transition-all duration-200 hover:border-orange-300"><i class="fas fa-cat mr-1"></i> Кошки</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Gender Filter -->
+                        <div>
+                            <h4 class="text-sm font-bold text-gray-500 uppercase tracking-wider mb-3">Пол</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="gender" value="all" id="genderAll" class="sr-only peer" checked>
+                                    <span class="inline-block px-4 py-2 rounded-xl bg-white border border-gray-200 text-sm font-bold text-gray-600 peer-checked:bg-teal-500 peer-checked:text-white peer-checked:border-teal-500 peer-checked:shadow-md peer-checked:shadow-teal-500/30 transition-all duration-200 hover:border-teal-300">Любой</span>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="gender" value="male" class="sr-only peer">
+                                    <span class="inline-block px-4 py-2 rounded-xl bg-white border border-gray-200 text-sm font-bold text-gray-600 peer-checked:bg-teal-500 peer-checked:text-white peer-checked:border-teal-500 peer-checked:shadow-md peer-checked:shadow-teal-500/30 transition-all duration-200 hover:border-teal-300"><i class="fas fa-mars mr-1"></i> Мальчик</span>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="gender" value="female" class="sr-only peer">
+                                    <span class="inline-block px-4 py-2 rounded-xl bg-white border border-gray-200 text-sm font-bold text-gray-600 peer-checked:bg-teal-500 peer-checked:text-white peer-checked:border-teal-500 peer-checked:shadow-md peer-checked:shadow-teal-500/30 transition-all duration-200 hover:border-teal-300"><i class="fas fa-venus mr-1"></i> Девочка</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Breed Filter -->
+                        <div>
+                            <h4 class="text-sm font-bold text-gray-500 uppercase tracking-wider mb-3">Порода</h4>
+                            <div class="relative">
+                                <select id="breedFilter" class="w-full appearance-none bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm font-bold text-gray-700 focus:outline-none focus:ring-2 focus:ring-orange-500/50 focus:border-orange-500 focus:bg-white transition-all cursor-pointer shadow-inner">
+                                    <option value="all">Все породы</option>
+                                </select>
+                                <div class="absolute inset-y-0 right-0 flex items-center px-3 pointer-events-none text-gray-500">
+                                    <i class="fas fa-chevron-down text-xs"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Pets Grid -->
+            <main class="flex-1 min-w-0">
+                <div class="flex justify-between items-end mb-6">
+                    <div>
+                        <h2 class="text-3xl font-extrabold text-gray-900">Наши питомцы</h2>
+                        <p class="text-gray-500 font-medium mt-1">Найдено: <span id="petCount" class="text-orange-500 font-bold">0</span> питомцев</p>
+                    </div>
+                </div>
+
+                <div id="petsGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 md:gap-8">
+                    <!-- Cards injected via JS -->
+                </div>
+
+                <!-- Empty State -->
+                <div id="emptyState" class="hidden flex-col items-center justify-center py-20 bg-white rounded-3xl border border-dashed border-gray-200">
+                    <div class="bg-gray-50 p-6 rounded-full mb-4">
+                        <i class="fas fa-paw text-5xl text-gray-300"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Ничего не найдено</h3>
+                    <p class="text-gray-500">Попробуйте изменить параметры фильтрации.</p>
+                </div>
+            </main>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-16 pb-8 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-orange-500 via-amber-500 to-teal-500"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-2">
+                    <a href="#" class="flex items-center gap-2 mb-6">
+                        <div class="bg-gradient-to-br from-orange-500 to-amber-500 p-2 rounded-xl">
+                            <i class="fas fa-paw text-white text-xl"></i>
+                        </div>
+                        <span class="text-2xl font-extrabold tracking-tight">лапа<span class="text-orange-500">Дом</span></span>
+                    </a>
+                    <p class="text-gray-400 font-medium max-w-md leading-relaxed">
+                        Мы помогаем найти любящий дом для каждого питомца и дарим радость общения бездомным животным. Присоединяйтесь к нашему сообществу!
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Контакты</h4>
+                    <ul class="space-y-4 text-gray-400 font-medium">
+                        <li class="flex items-center gap-3"><i class="fas fa-map-marker-alt text-orange-500"></i> Москва, ул. Пушистая, 12</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-phone text-orange-500"></i> +7 (999) 123-45-67</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-envelope text-orange-500"></i> hello@lapadom.ru</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-6">Соцсети</h4>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-orange-500 hover:text-white transition-all"><i class="fab fa-vk"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-orange-500 hover:text-white transition-all"><i class="fab fa-telegram-plane"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-orange-500 hover:text-white transition-all"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-gray-500 text-sm font-medium">
+                <p>&copy; 2023 лапаДом. Все права защищены.</p>
+                <p>Сделано с <i class="fas fa-heart text-red-500 mx-1"></i> для питомцев</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Pet Details Modal -->
+    <div id="petModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 sm:p-6">
+        <div id="modalOverlay" class="absolute inset-0 bg-gray-900/60 backdrop-blur-sm transition-opacity opacity-0"></div>
+        <div id="modalContent" class="relative bg-white rounded-3xl shadow-2xl w-full max-w-3xl overflow-hidden transform scale-95 opacity-0 transition-all duration-300 flex flex-col md:flex-row max-h-[90vh] overflow-y-auto custom-scrollbar">
+            <button id="closeModal" class="absolute top-4 right-4 z-10 bg-white/90 hover:bg-white text-gray-800 rounded-full w-10 h-10 flex items-center justify-center shadow-lg transition-all hover:rotate-90">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="md:w-1/2 h-64 md:h-auto flex-shrink-0 bg-gray-100">
+                <img id="modalImg" src="" alt="Pet" class="w-full h-full object-cover">
+            </div>
+            <div class="p-8 md:p-12 md:w-1/2 flex flex-col justify-center">
+                <span id="modalBadge" class="inline-block px-3 py-1 bg-orange-100 text-orange-600 text-xs font-bold rounded-full mb-4 self-start"></span>
+                <h2 id="modalName" class="text-4xl font-extrabold text-gray-900 mb-2"></h2>
+                <p id="modalBreed" class="text-orange-500 font-bold text-lg mb-6"></p>
+                
+                <div class="grid grid-cols-2 gap-4 mb-8">
+                    <div class="bg-gray-50 p-3 rounded-2xl flex flex-col items-center justify-center text-center">
+                        <i class="fas fa-venus-mars text-gray-400 mb-1"></i>
+                        <span id="modalGender" class="text-sm font-bold text-gray-700"></span>
+                    </div>
+                    <div class="bg-gray-50 p-3 rounded-2xl flex flex-col items-center justify-center text-center">
+                        <i class="fas fa-birthday-cake text-gray-400 mb-1"></i>
+                        <span id="modalAge" class="text-sm font-bold text-gray-700"></span>
+                    </div>
+                </div>
+                
+                <p class="text-gray-500 text-sm leading-relaxed mb-8 font-medium">
+                    Этот очаровательный питомец ищет любящий дом. Он очень дружелюбный, игривый и ждет встречи с вами. Свяжитесь с нами, чтобы узнать больше или забрать его к себе прямо сегодня!
+                </p>
+                
+                <div class="mt-auto pt-6 border-t border-gray-100 flex items-center justify-between gap-4">
+                    <div>
+                        <p class="text-xs text-gray-400 font-bold uppercase mb-1">Стоимость</p>
+                        <p id="modalPrice" class="text-2xl font-extrabold text-gray-900"></p>
+                    </div>
+                    <button id="adoptBtn" class="bg-gradient-to-r from-orange-500 to-amber-500 text-white font-bold py-3.5 px-6 rounded-xl shadow-lg shadow-orange-500/30 hover:shadow-xl hover:shadow-orange-500/40 hover:-translate-y-0.5 transition-all">
+                        Забрать домой
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Form Modal -->
+    <div id="appModal" class="fixed inset-0 z-[110] hidden items-center justify-center p-4">
+        <div id="appOverlay" class="absolute inset-0 bg-gray-900/70 backdrop-blur-sm opacity-0 transition-opacity duration-300"></div>
+        <div id="appContent" class="relative bg-white rounded-[2rem] shadow-2xl w-full max-w-lg transform scale-95 opacity-0 transition-all duration-300 max-h-[90vh] overflow-y-auto custom-scrollbar">
+            <button id="closeAppModal" class="absolute top-4 right-4 z-10 text-gray-400 hover:text-gray-800 w-9 h-9 rounded-full hover:bg-gray-100 flex items-center justify-center transition-all">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="p-6 sm:p-8">
+                <div class="flex items-center gap-4 mb-6 pr-10">
+                    <img id="appPetImg" src="" alt="" class="w-16 h-16 rounded-2xl object-cover shadow-md shrink-0">
+                    <div class="min-w-0">
+                        <p class="text-[11px] font-extrabold text-orange-500 uppercase tracking-wider">Заявка на питомца</p>
+                        <h2 id="appPetName" class="text-xl font-extrabold text-gray-900 leading-tight truncate"></h2>
+                        <p id="appPetBreed" class="text-sm font-bold text-gray-400 truncate"></p>
+                    </div>
+                    <span id="appPetPrice" class="ml-auto text-sm font-extrabold text-gray-900 whitespace-nowrap"></span>
+                </div>
+                <form id="appForm" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Ваше имя</label>
+                        <input id="appName" required type="text" placeholder="Например, Анна Смирнова" class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/40 focus:border-orange-500 focus:bg-white transition-all">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Телефон</label>
+                        <input id="appPhone" required type="tel" placeholder="+7 (___) ___-__-__" class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/40 focus:border-orange-500 focus:bg-white transition-all">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Комментарий</label>
+                        <textarea id="appMessage" rows="3" placeholder="Расскажите немного о себе и условиях, в которых будет жить питомец" class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 font-semibold text-sm resize-none focus:outline-none focus:ring-2 focus:ring-orange-500/40 focus:border-orange-500 focus:bg-white transition-all"></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-3.5 bg-gradient-to-r from-orange-500 to-amber-500 text-white font-extrabold rounded-xl shadow-lg shadow-orange-500/30 hover:shadow-xl hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2">
+                        <i class="fas fa-paper-plane"></i> Отправить заявку
+                    </button>
+                    <p class="text-[11px] text-gray-400 font-semibold text-center leading-relaxed">Заявка попадёт к модератору «лапаДом». Мы свяжемся с вами в ближайшее время.</p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal (Moderators) -->
+    <div id="loginModal" class="fixed inset-0 z-[120] hidden items-center justify-center p-4">
+        <div id="loginOverlay" class="absolute inset-0 bg-gray-900/70 backdrop-blur-sm opacity-0 transition-opacity duration-300"></div>
+        <div id="loginContent" class="relative bg-white rounded-[2rem] shadow-2xl w-full max-w-md p-8 sm:p-10 transform scale-95 opacity-0 transition-all duration-300">
+            <button id="closeLoginModal" class="absolute top-4 right-4 text-gray-400 hover:text-gray-800 w-9 h-9 rounded-full hover:bg-gray-100 flex items-center justify-center transition-all">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center shadow-lg shadow-orange-500/30 mb-5">
+                <i class="fas fa-user-shield text-white text-2xl"></i>
+            </div>
+            <h2 class="text-2xl font-extrabold text-gray-900 mb-2">Вход для модераторов</h2>
+            <p class="text-sm text-gray-500 font-medium mb-6 leading-relaxed">Введите логин и пароль, чтобы просматривать и обрабатывать заявки на питомцев.</p>
+            <form id="loginForm" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Логин</label>
+                    <div class="relative">
+                        <i class="fas fa-user absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                        <input id="loginInput" type="text" autocomplete="username" placeholder="moderator" class="w-full pl-11 pr-4 py-3 rounded-xl bg-gray-50 border border-gray-200 font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/40 focus:border-orange-500 focus:bg-white transition-all">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Пароль</label>
+                    <div class="relative">
+                        <i class="fas fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                        <input id="passwordInput" type="password" autocomplete="current-password" placeholder="••••••••" class="w-full pl-11 pr-12 py-3 rounded-xl bg-gray-50 border border-gray-200 font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-orange-500/40 focus:border-orange-500 focus:bg-white transition-all">
+                        <button type="button" id="togglePassword" class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-orange-500 transition-colors">
+                            <i class="fas fa-eye text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="loginError" class="hidden items-center gap-2 text-sm font-bold text-red-500 bg-red-50 border border-red-100 rounded-xl px-4 py-3">
+                    <i class="fas fa-exclamation-circle"></i> Неверный логин или пароль
+                </div>
+                <button type="submit" class="w-full py-3.5 bg-gradient-to-r from-orange-500 to-amber-500 text-white font-extrabold rounded-xl shadow-lg shadow-orange-500/30 hover:shadow-xl hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2">
+                    <i class="fas fa-sign-in-alt"></i> Войти в панель
+                </button>
+            </form>
+            <div class="mt-5 bg-orange-50 border border-orange-100 rounded-xl px-4 py-3 text-xs text-orange-700 font-semibold leading-relaxed">
+                <span class="font-extrabold">Демо-доступ:</span> логин
+                <code class="bg-white px-1.5 py-0.5 rounded border border-orange-200">moderator</code>, пароль
+                <code class="bg-white px-1.5 py-0.5 rounded border border-orange-200">lapadom2024</code>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin / Moderation Panel -->
+    <div id="adminPanel" class="fixed inset-0 z-[100] hidden overflow-y-auto bg-[#FAFAFA] custom-scrollbar">
+        <div class="sticky top-0 z-20 glass border-b border-gray-100 shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-20 gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="bg-gradient-to-br from-orange-500 to-amber-500 p-2.5 rounded-2xl shadow-lg shadow-orange-500/30 shrink-0">
+                            <i class="fas fa-paw text-white text-xl"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-lg font-extrabold text-gray-900 leading-tight truncate">лапа<span class="text-orange-500">Дом</span></p>
+                            <p class="text-[10px] sm:text-[11px] font-extrabold text-orange-500 uppercase tracking-wider">Панель модерации</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 sm:gap-3">
+                        <div class="hidden sm:flex items-center gap-2 bg-white border border-gray-200 rounded-full pl-1.5 pr-4 py-1.5">
+                            <span class="w-8 h-8 rounded-full bg-gradient-to-br from-teal-400 to-teal-600 text-white flex items-center justify-center text-xs font-extrabold">М</span>
+                            <span class="text-sm font-bold text-gray-700">Модератор</span>
+                        </div>
+                        <button id="logoutBtn" class="flex items-center gap-2 px-4 py-2.5 rounded-full bg-gray-900 text-white text-sm font-extrabold hover:bg-gray-800 transition-colors shadow-lg">
+                            <i class="fas fa-sign-out-alt"></i><span class="hidden sm:inline">Выйти</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+            <div class="mb-8">
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-100 text-teal-700 text-xs font-extrabold mb-3">
+                    <span class="w-2 h-2 rounded-full bg-teal-500 animate-pulse"></span> Сессия активна
+                </span>
+                <h1 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-2">Заявки на питомцев</h1>
+                <p class="text-gray-500 font-medium max-w-2xl">Рассматривайте заявки, которые присылают пользователи с сайта. Одобряйте или отклоняйте их — статус сразу сохраняется.</p>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                <div class="bg-white rounded-3xl border border-gray-100 p-5 shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-[11px] font-extrabold text-gray-400 uppercase tracking-wider">Всего</span>
+                        <span class="w-8 h-8 rounded-xl bg-gray-100 text-gray-500 flex items-center justify-center"><i class="fas fa-layer-group text-sm"></i></span>
+                    </div>
+                    <p id="statTotal" class="text-3xl font-extrabold text-gray-900">0</p>
+                </div>
+                <div class="bg-white rounded-3xl border border-gray-100 p-5 shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-[11px] font-extrabold text-gray-400 uppercase tracking-wider">Новые</span>
+                        <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center"><i class="fas fa-bolt text-sm"></i></span>
+                    </div>
+                    <p id="statNew" class="text-3xl font-extrabold text-amber-500">0</p>
+                </div>
+                <div class="bg-white rounded-3xl border border-gray-100 p-5 shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-[11px] font-extrabold text-gray-400 uppercase tracking-wider">Одобрено</span>
+                        <span class="w-8 h-8 rounded-xl bg-teal-100 text-teal-600 flex items-center justify-center"><i class="fas fa-check text-sm"></i></span>
+                    </div>
+                    <p id="statApproved" class="text-3xl font-extrabold text-teal-600">0</p>
+                </div>
+                <div class="bg-white rounded-3xl border border-gray-100 p-5 shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-[11px] font-extrabold text-gray-400 uppercase tracking-wider">Отклонено</span>
+                        <span class="w-8 h-8 rounded-xl bg-red-100 text-red-500 flex items-center justify-center"><i class="fas fa-times text-sm"></i></span>
+                    </div>
+                    <p id="statRejected" class="text-3xl font-extrabold text-red-500">0</p>
+                </div>
+            </div>
+
+            <div id="appTabs" class="flex flex-wrap gap-2 mb-6"></div>
+
+            <div id="appsList" class="space-y-4"></div>
+
+            <div id="appsEmpty" class="hidden flex-col items-center justify-center py-20 bg-white rounded-3xl border border-dashed border-gray-200">
+                <div class="bg-gray-50 p-6 rounded-full mb-4">
+                    <i class="fas fa-inbox text-5xl text-gray-300"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-800 mb-2">Заявок пока нет</h3>
+                <p class="text-gray-500 font-medium text-center max-w-sm">В этой категории пусто. Выберите другой фильтр или дождитесь новых заявок.</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed bottom-6 left-1/2 z-[200] hidden">
+        <div class="bg-gray-900 text-white px-6 py-3.5 rounded-full shadow-2xl font-bold text-sm flex items-center gap-2 whitespace-nowrap max-w-[92vw]">
+            <i class="fas fa-check-circle text-teal-400"></i>
+            <span id="toastText" class="truncate"></span>
+        </div>
+    </div>
+
+    <script>
+        // --- Data ---
+        let pets = []; // загружается с сервера: GET /api/pets
+
+        // --- DOM Elements ---
+        const grid = document.getElementById('petsGrid');
+        const emptyState = document.getElementById('emptyState');
+        const petCount = document.getElementById('petCount');
+        const typeFilters = document.querySelectorAll('input[name="type"]');
+        const genderFilters = document.querySelectorAll('input[name="gender"]');
+        const breedFilter = document.getElementById('breedFilter');
+        const resetBtn = document.getElementById('resetBtn');
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        // Modal Elements
+        const modal = document.getElementById('petModal');
+        const modalOverlay = document.getElementById('modalOverlay');
+        const modalContent = document.getElementById('modalContent');
+        const closeModalBtn = document.getElementById('closeModal');
+        const adoptBtn = document.getElementById('adoptBtn');
+
+        // Application modal elements
+        const appModal = document.getElementById('appModal');
+        const appOverlay = document.getElementById('appOverlay');
+        const appContent = document.getElementById('appContent');
+        const closeAppModalBtn = document.getElementById('closeAppModal');
+        const appForm = document.getElementById('appForm');
+
+        // Login modal elements
+        const loginModal = document.getElementById('loginModal');
+        const loginOverlay = document.getElementById('loginOverlay');
+        const loginContent = document.getElementById('loginContent');
+        const loginForm = document.getElementById('loginForm');
+        const closeLoginModalBtn = document.getElementById('closeLoginModal');
+        const openLoginBtn = document.getElementById('openLoginBtn');
+        const openLoginBtnMobile = document.getElementById('openLoginBtnMobile');
+        const togglePassword = document.getElementById('togglePassword');
+        const loginError = document.getElementById('loginError');
+
+        // Admin panel elements
+        const adminPanel = document.getElementById('adminPanel');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const appsList = document.getElementById('appsList');
+        const appsEmpty = document.getElementById('appsEmpty');
+        const appTabs = document.getElementById('appTabs');
+
+        let currentPetId = null;
+
+        // --- Existing Functions ---
+        function updateBreeds() {
+            const selectedType = document.querySelector('input[name="type"]:checked').value;
+            const breeds = [...new Set(pets.filter(p => selectedType === 'all' || p.type === selectedType).map(p => p.breed))].sort();
+            
+            const currentVal = breedFilter.value;
+            breedFilter.innerHTML = '<option value="all">Все породы</option>';
+            
+            breeds.forEach(b => {
+                const opt = document.createElement('option');
+                opt.value = b;
+                opt.textContent = b;
+                breedFilter.appendChild(opt);
+            });
+            
+            if (breeds.includes(currentVal)) {
+                breedFilter.value = currentVal;
+            } else {
+                breedFilter.value = 'all';
+            }
+        }
+
+        function renderPets() {
+            const selectedType = document.querySelector('input[name="type"]:checked').value;
+            const selectedGender = document.querySelector('input[name="gender"]:checked').value;
+            const selectedBreed = breedFilter.value;
+
+            const filtered = pets.filter(p => {
+                return (selectedType === 'all' || p.type === selectedType) &&
+                       (selectedGender === 'all' || p.gender === selectedGender) &&
+                       (selectedBreed === 'all' || p.breed === selectedBreed);
+            });
+
+            grid.innerHTML = '';
+            petCount.textContent = filtered.length;
+            
+            if (filtered.length === 0) {
+                emptyState.classList.remove('hidden');
+                emptyState.classList.add('flex');
+                return;
+            }
+            
+            emptyState.classList.add('hidden');
+            emptyState.classList.remove('flex');
+
+            filtered.forEach((p, index) => {
+                const genderIcon = p.gender === 'male' ? 'fa-mars text-blue-500' : 'fa-venus text-pink-500';
+                const genderText = p.gender === 'male' ? 'Мальчик' : 'Девочка';
+                const typeIcon = p.type === 'dog' ? 'fa-dog' : 'fa-cat';
+                
+                const card = `
+                    <div class="card-enter bg-white rounded-[2rem] shadow-sm hover:shadow-2xl hover:shadow-orange-500/10 transition-all duration-300 overflow-hidden border border-gray-100 group flex flex-col" style="animation-delay: ${index * 0.05}s">
+                        <div class="relative h-64 overflow-hidden">
+                            <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                            <div class="absolute top-4 right-4 bg-white/95 backdrop-blur-sm px-3 py-1.5 rounded-full text-xs font-extrabold text-gray-700 shadow-md flex items-center gap-1.5">
+                                <i class="fas ${genderIcon}"></i> ${genderText}
+                            </div>
+                            <div class="absolute bottom-4 left-4 bg-gradient-to-r from-orange-500 to-amber-500 text-white px-4 py-1.5 rounded-full text-sm font-extrabold shadow-lg shadow-orange-500/40 transform translate-y-0 group-hover:-translate-y-1 transition-transform duration-300">
+                                ${p.price}
+                            </div>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col">
+                            <div class="flex justify-between items-start mb-3">
+                                <h3 class="text-2xl font-extrabold text-gray-900 group-hover:text-orange-500 transition-colors">${p.name}</h3>
+                                <span class="w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center text-gray-400 group-hover:bg-orange-50 group-hover:text-orange-500 transition-colors">
+                                    <i class="fas ${typeIcon} text-lg"></i>
+                                </span>
+                            </div>
+                            <p class="text-sm font-bold text-gray-500 mb-2 flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-orange-400"></span> ${p.breed}
+                            </p>
+                            <p class="text-sm font-medium text-gray-400 mb-6 flex items-center gap-2">
+                                <i class="far fa-calendar-alt"></i> Возраст: ${p.age}
+                            </p>
+                            <button onclick="openModal(${p.id})" class="mt-auto w-full py-3.5 bg-gray-50 hover:bg-gradient-to-r hover:from-orange-500 hover:to-amber-500 text-gray-800 hover:text-white font-extrabold rounded-2xl transition-all duration-300 border border-gray-100 hover:border-transparent hover:shadow-lg hover:shadow-orange-500/30 flex items-center justify-center gap-2 group/btn">
+                                Подробнее <i class="fas fa-arrow-right transform group-hover/btn:translate-x-1 transition-transform"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.insertAdjacentHTML('beforeend', card);
+            });
+        }
+
+        window.openModal = function(petId) {
+            const pet = pets.find(p => p.id === petId);
+            if(!pet) return;
+            currentPetId = petId;
+            
+            const typeText = pet.type === 'dog' ? 'Собака' : 'Кошка';
+            
+            document.getElementById('modalImg').src = pet.img;
+            document.getElementById('modalName').textContent = pet.name;
+            document.getElementById('modalBreed').textContent = pet.breed;
+            document.getElementById('modalBadge').textContent = typeText;
+            document.getElementById('modalGender').textContent = pet.gender === 'male' ? 'Мальчик' : 'Девочка';
+            document.getElementById('modalAge').textContent = pet.age;
+            document.getElementById('modalPrice').textContent = pet.price;
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            
+            requestAnimationFrame(() => {
+                modalOverlay.classList.remove('opacity-0');
+                modalContent.classList.remove('scale-95', 'opacity-0');
+            });
+            
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(keepLock = false) {
+            modalOverlay.classList.add('opacity-0');
+            modalContent.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                if (!keepLock) document.body.style.overflow = '';
+            }, 300);
+        }
+
+        // --- Event Listeners (catalog) ---
+        typeFilters.forEach(radio => radio.addEventListener('change', () => {
+            updateBreeds();
+            renderPets();
+        }));
+
+        genderFilters.forEach(radio => radio.addEventListener('change', renderPets));
+        breedFilter.addEventListener('change', renderPets);
+
+        resetBtn.addEventListener('click', () => {
+            document.getElementById('typeAll').checked = true;
+            document.getElementById('genderAll').checked = true;
+            updateBreeds();
+            breedFilter.value = 'all';
+            renderPets();
+        });
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+        });
+
+        closeModalBtn.addEventListener('click', () => closeModal());
+        modalOverlay.addEventListener('click', () => closeModal());
+
+        // ============================================================
+        //  MODERATION MODULE
+        // ============================================================
+        const TOKEN_KEY = 'lapadom_admin_token';
+        let adminToken = null;
+
+        // Обращение к серверу (Flask API)
+        async function api(path, { method = 'GET', body, auth = false } = {}) {
+            const headers = {};
+            if (body !== undefined) headers['Content-Type'] = 'application/json';
+            if (auth && adminToken) headers['Authorization'] = 'Bearer ' + adminToken;
+            const res = await fetch('/api' + path, {
+                method, headers, body: body !== undefined ? JSON.stringify(body) : undefined
+            });
+            let data = null;
+            try { data = await res.json(); } catch (e) {}
+            if (!res.ok) {
+                const err = new Error((data && data.error) || 'Ошибка сервера');
+                err.status = res.status;
+                throw err;
+            }
+            return data;
+        }
+
+        let applications = [];
+        let adminFilter = 'all';
+        let isAdmin = false;
+
+        const STATUS = {
+            new:      { label: 'Новая',     cls: 'bg-amber-100 text-amber-700', icon: 'fa-bolt' },
+            approved: { label: 'Одобрена',  cls: 'bg-teal-100 text-teal-700',   icon: 'fa-check-circle' },
+            rejected: { label: 'Отклонена', cls: 'bg-red-100 text-red-600',     icon: 'fa-times-circle' }
+        };
+
+        const TAB_DEFS = [
+            { key: 'all',      label: 'Все',        icon: 'fa-layer-group' },
+            { key: 'new',      label: 'Новые',      icon: 'fa-bolt' },
+            { key: 'approved', label: 'Одобренные', icon: 'fa-check' },
+            { key: 'rejected', label: 'Отклонённые',icon: 'fa-times' }
+        ];
+
+        async function loadApplications() {
+            if (!adminToken) return [];
+            try {
+                return await api('/applications', { auth: true });
+            } catch (e) {
+                if (e.status === 401) logout('expired');
+                else showToast('Не удалось загрузить заявки');
+                return [];
+            }
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function formatDate(iso) {
+            const d = new Date(iso);
+            if (isNaN(d.getTime())) return '';
+            return d.toLocaleDateString('ru-RU', { day: '2-digit', month: 'short', year: 'numeric' }) +
+                   ' · ' + d.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        function updateNavBadge() {
+            const n = applications.filter(a => a.status === 'new').length;
+            const badge = document.getElementById('navNewBadge');
+            badge.textContent = n;
+            badge.classList.toggle('hidden', n === 0);
+            badge.classList.toggle('flex', n > 0);
+        }
+
+        // ---------- Toast ----------
+        let toastTimer = null;
+        function showToast(text) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastText').textContent = text;
+            toast.classList.remove('hidden');
+            const inner = toast.firstElementChild;
+            inner.classList.remove('toast-in');
+            void inner.offsetWidth;
+            inner.classList.add('toast-in');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.add('hidden'), 3200);
+        }
+
+        // ---------- Login modal ----------
+        function openLoginModal() {
+            loginForm.reset();
+            loginError.classList.add('hidden');
+            loginError.classList.remove('flex');
+            mobileMenu.classList.add('hidden');
+            mobileMenu.classList.remove('flex');
+            loginModal.classList.remove('hidden');
+            loginModal.classList.add('flex');
+            requestAnimationFrame(() => {
+                loginOverlay.classList.remove('opacity-0');
+                loginContent.classList.remove('scale-95', 'opacity-0');
+            });
+            document.body.style.overflow = 'hidden';
+            setTimeout(() => document.getElementById('loginInput').focus(), 260);
+        }
+
+        function closeLoginModal() {
+            loginOverlay.classList.add('opacity-0');
+            loginContent.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                loginModal.classList.add('hidden');
+                loginModal.classList.remove('flex');
+                document.body.style.overflow = '';
+            }, 300);
+        }
+
+        openLoginBtn.addEventListener('click', openLoginModal);
+        openLoginBtnMobile.addEventListener('click', openLoginModal);
+        closeLoginModalBtn.addEventListener('click', closeLoginModal);
+        loginOverlay.addEventListener('click', closeLoginModal);
+
+        togglePassword.addEventListener('click', () => {
+            const input = document.getElementById('passwordInput');
+            const icon = togglePassword.querySelector('i');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        });
+
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const login = document.getElementById('loginInput').value.trim();
+            const password = document.getElementById('passwordInput').value;
+
+            try {
+                const r = await api('/login', { method: 'POST', body: { login, password } });
+                adminToken = r.token;
+                try { sessionStorage.setItem(TOKEN_KEY, adminToken); } catch (err) {}
+                isAdmin = true;
+                applications = await loadApplications();
+                updateNavBadge();
+                closeLoginModal();
+                setTimeout(() => {
+                    openAdminPanel();
+                    showToast('Добро пожаловать, Модератор!');
+                }, 320);
+            } catch (err) {
+                if (err.status === 429) showToast(err.message);
+                loginError.classList.remove('hidden');
+                loginError.classList.add('flex');
+                document.getElementById('passwordInput').value = '';
+                document.getElementById('passwordInput').focus();
+            }
+        });
+
+        // ---------- Admin panel ----------
+        function openAdminPanel() {
+            adminPanel.classList.remove('hidden');
+            renderApps();
+            document.body.style.overflow = 'hidden';
+            adminPanel.scrollTop = 0;
+        }
+
+        function logout(reason) {
+            if (adminToken) api('/logout', { method: 'POST', auth: true }).catch(() => {});
+            isAdmin = false;
+            adminToken = null;
+            applications = [];
+            try { sessionStorage.removeItem(TOKEN_KEY); } catch (err) {}
+            adminPanel.classList.add('hidden');
+            document.body.style.overflow = '';
+            updateNavBadge();
+            showToast(reason === 'expired' ? 'Сессия истекла, войдите снова' : 'Вы вышли из панели модерации');
+        }
+
+        logoutBtn.addEventListener('click', logout);
+
+        function renderTabs() {
+            const counts = {
+                all: applications.length,
+                new: applications.filter(a => a.status === 'new').length,
+                approved: applications.filter(a => a.status === 'approved').length,
+                rejected: applications.filter(a => a.status === 'rejected').length
+            };
+            appTabs.innerHTML = TAB_DEFS.map(t => {
+                const active = adminFilter === t.key;
+                return `
+                    <button data-filter="${t.key}" class="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-extrabold transition-all ${
+                        active
+                            ? 'bg-gray-900 text-white shadow-lg shadow-gray-900/20'
+                            : 'bg-white text-gray-600 border border-gray-200 hover:border-gray-300 hover:text-gray-900'
+                    }">
+                        <i class="fas ${t.icon} text-xs"></i> ${t.label}
+                        <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold ${
+                            active ? 'bg-white/20 text-white' : 'bg-gray-100 text-gray-500'
+                        }">${counts[t.key]}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        appTabs.addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-filter]');
+            if (!btn) return;
+            adminFilter = btn.dataset.filter;
+            renderApps();
+        });
+
+        function renderApps() {
+            renderTabs();
+            updateNavBadge();
+
+            const countNew = applications.filter(a => a.status === 'new').length;
+            const countApproved = applications.filter(a => a.status === 'approved').length;
+            const countRejected = applications.filter(a => a.status === 'rejected').length;
+
+            document.getElementById('statTotal').textContent = applications.length;
+            document.getElementById('statNew').textContent = countNew;
+            document.getElementById('statApproved').textContent = countApproved;
+            document.getElementById('statRejected').textContent = countRejected;
+
+            const filtered = (adminFilter === 'all'
+                ? applications
+                : applications.filter(a => a.status === adminFilter))
+                .slice()
+                .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+            appsList.innerHTML = '';
+
+            if (filtered.length === 0) {
+                appsEmpty.classList.remove('hidden');
+                appsEmpty.classList.add('flex');
+                return;
+            }
+            appsEmpty.classList.add('hidden');
+            appsEmpty.classList.remove('flex');
+
+            filtered.forEach((a, i) => {
+                const s = STATUS[a.status] || STATUS.new;
+                let actions = '';
+                if (a.status !== 'approved') {
+                    actions += `<button data-action="approve" data-id="${a.id}" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-teal-500 text-white text-sm font-extrabold hover:bg-teal-600 transition-colors shadow-lg shadow-teal-500/20">
+                        <i class="fas fa-check"></i>Одобрить</button>`;
+                }
+                if (a.status !== 'rejected') {
+                    actions += `<button data-action="reject" data-id="${a.id}" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-red-200 text-red-500 text-sm font-extrabold hover:bg-red-50 transition-colors">
+                        <i class="fas fa-times"></i>Отклонить</button>`;
+                }
+                if (a.status !== 'new') {
+                    actions += `<button data-action="reset" data-id="${a.id}" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-gray-200 text-gray-600 text-sm font-extrabold hover:bg-gray-50 transition-colors">
+                        <i class="fas fa-undo"></i>Вернуть в новые</button>`;
+                }
+
+                appsList.insertAdjacentHTML('beforeend', `
+                    <div class="card-enter bg-white rounded-3xl border border-gray-100 shadow-sm p-5 sm:p-6 hover:shadow-lg hover:shadow-gray-200/70 transition-all" style="animation-delay:${i * 0.05}s">
+                        <div class="flex flex-col sm:flex-row gap-5">
+                            <img src="${a.petImg}" alt="${escapeHtml(a.petName)}" class="w-full sm:w-28 h-44 sm:h-28 object-cover rounded-2xl shrink-0 shadow-sm">
+                            <div class="flex-1 min-w-0">
+                                <div class="flex flex-wrap items-center gap-2 mb-2">
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold ${s.cls}">
+                                        <i class="fas ${s.icon}"></i>${s.label}
+                                    </span>
+                                    <span class="text-xs font-bold text-gray-400">Заявка №${a.id}</span>
+                                    <span class="ml-auto text-xs font-bold text-gray-400 whitespace-nowrap">
+                                        <i class="far fa-clock mr-1"></i>${formatDate(a.createdAt)}
+                                    </span>
+                                </div>
+                                <h3 class="text-lg font-extrabold text-gray-900 mb-1 truncate">${escapeHtml(a.applicant)}</h3>
+                                <p class="text-sm font-bold text-orange-500 mb-2">
+                                    <i class="fas fa-paw mr-1"></i>${escapeHtml(a.petName)} · ${escapeHtml(a.petBreed)}
+                                </p>
+                                <a href="tel:${String(a.phone).replace(/[^+\d]/g, '')}" class="inline-flex items-center gap-2 text-sm font-bold text-gray-600 hover:text-orange-500 transition-colors mb-3">
+                                    <i class="fas fa-phone text-xs"></i>${escapeHtml(a.phone)}
+                                </a>
+                                <p class="text-sm text-gray-500 font-medium leading-relaxed bg-gray-50 rounded-2xl px-4 py-3 border border-gray-100">
+                                    ${escapeHtml(a.message)}
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mt-5 pt-4 border-t border-gray-100">
+                            ${actions}
+                        </div>
+                    </div>
+                `);
+            });
+        }
+
+        appsList.addEventListener('click', async (e) => {
+            const btn = e.target.closest('[data-action]');
+            if (!btn) return;
+            const id = Number(btn.dataset.id);
+            const app = applications.find(a => a.id === id);
+            if (!app) return;
+
+            const map = {
+                approve: ['approved', `Заявка №${app.id} одобрена`],
+                reject:  ['rejected', `Заявка №${app.id} отклонена`],
+                reset:   ['new',      `Заявка №${app.id} возвращена в новые`]
+            };
+            const act = map[btn.dataset.action];
+            if (!act) return;
+
+            btn.disabled = true;
+            try {
+                await api('/applications/' + id, { method: 'PATCH', auth: true, body: { status: act[0] } });
+                app.status = act[0];
+                showToast(act[1]);
+            } catch (err) {
+                if (err.status === 401) logout('expired');
+                else showToast(err.message || 'Не удалось изменить статус');
+                return;
+            }
+            renderApps();
+        });
+
+        // ---------- Application form (public site) ----------
+        function openAppModal() {
+            const pet = pets.find(p => p.id === currentPetId);
+            if (!pet) return;
+            document.getElementById('appPetImg').src = pet.img;
+            document.getElementById('appPetName').textContent = pet.name;
+            document.getElementById('appPetBreed').textContent = pet.breed;
+            document.getElementById('appPetPrice').textContent = pet.price;
+
+            appModal.classList.remove('hidden');
+            appModal.classList.add('flex');
+            requestAnimationFrame(() => {
+                appOverlay.classList.remove('opacity-0');
+                appContent.classList.remove('scale-95', 'opacity-0');
+            });
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeAppModal() {
+            appOverlay.classList.add('opacity-0');
+            appContent.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                appModal.classList.add('hidden');
+                appModal.classList.remove('flex');
+                document.body.style.overflow = '';
+            }, 300);
+        }
+
+        adoptBtn.addEventListener('click', () => {
+            closeModal(true);
+            setTimeout(openAppModal, 120);
+        });
+
+        closeAppModalBtn.addEventListener('click', closeAppModal);
+        appOverlay.addEventListener('click', closeAppModal);
+
+        appForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const pet = pets.find(p => p.id === currentPetId);
+            if (!pet) return;
+
+            const submitBtn = appForm.querySelector('button[type="submit"]');
+            submitBtn.disabled = true;
+            try {
+                const created = await api('/applications', {
+                    method: 'POST',
+                    body: {
+                        petId: pet.id,
+                        applicant: document.getElementById('appName').value.trim(),
+                        phone: document.getElementById('appPhone').value.trim(),
+                        message: document.getElementById('appMessage').value.trim()
+                    }
+                });
+                if (isAdmin) { applications.unshift(created); updateNavBadge(); }
+                appForm.reset();
+                closeAppModal();
+                showToast('Заявка отправлена! Модератор свяжется с вами.');
+            } catch (err) {
+                showToast(err.message || 'Не удалось отправить заявку');
+            } finally {
+                submitBtn.disabled = false;
+            }
+        });
+
+        // ---------- Escape key ----------
+        document.addEventListener('keydown', (e) => {
+            if (e.key !== 'Escape') return;
+            if (!loginModal.classList.contains('hidden')) {
+                closeLoginModal();
+            } else if (!appModal.classList.contains('hidden')) {
+                closeAppModal();
+            } else if (!modal.classList.contains('hidden')) {
+                closeModal();
+            }
+        });
+
+        // ============================================================
+        //  INIT
+        // ============================================================
+        async function init() {
+            try {
+                pets = await api('/pets');
+            } catch (e) {
+                showToast('Не удалось загрузить каталог. Запущен ли сервер?');
+            }
+            updateBreeds();
+            renderPets();
+
+            try {
+                const saved = sessionStorage.getItem(TOKEN_KEY);
+                if (saved) {
+                    adminToken = saved;
+                    applications = await loadApplications();
+                    if (adminToken) { isAdmin = true; openAdminPanel(); }
+                }
+            } catch (err) {}
+            updateNavBadge();
+        }
+        init();
+    </script>
+</body>
+</html>
